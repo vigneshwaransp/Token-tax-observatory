@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Field notes on token costs, multilingual AI, and the Token Tax Observatory research plan.">
+    <link rel="icon" href="data:,">
+    <title>Field Notes — Token Tax Observatory</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .article-wrap { max-width: 800px; margin: 0 auto; padding: 58px 0 80px; }
+      .article-wrap h1 { font-size: clamp(36px, 5vw, 52px); }
+      .article-wrap h2 { margin: 34px 0 10px; }
+      .article-wrap p { color: #707a72; font-size: 14px; line-height: 1.8; }
+      .article-meta { margin: 18px 0 30px; color: #929a92; font: 9px var(--mono); letter-spacing: .07em; }
+      .article-note { margin: 25px 0; padding: 16px; border-left: 3px solid var(--orange); background: #f0ece1; color: #6f7167; font-size: 12px; line-height: 1.7; }
+      .back-link { color: var(--green); font-size: 11px; }
+      @media (max-width: 800px) { .article-wrap { padding: 35px 0 55px; } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">t<span>.</span></span><span class="brand-name">token tax<br>observatory</span></a>
+        <div class="side-label">THE OBSERVATORY</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html#overview"><span class="nav-icon">◫</span> Overview</a>
+          <a class="nav-link active" href="blog.html"><span class="nav-icon">▤</span> Field notes</a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="side-note"><span class="live-dot"></span><div><strong>Research in progress</strong><small>Demo estimates · v0.1</small></div></div>
+        <a class="side-about" href="index.html#methodology">About this project <span>↗</span></a>
+      </aside>
+      <main>
+        <header class="topbar"><div class="breadcrumb">FIELD NOTES <span>/</span> 01</div><a class="top-link" href="index.html">Dashboard <span>↗</span></a></header>
+        <article class="article-wrap">
+          <div class="eyebrow">RESEARCH JOURNAL · NOTE 01</div>
+          <h1>The token tax:<br><em>what we know, what we need to measure.</em></h1>
+          <div class="article-meta">PROJECT OVERVIEW · RESEARCH PLAN · PROTOTYPE</div>
+          <p>When you send a message to an AI model, it is divided into small units called tokens. Providers generally charge by token, and each model has its own tokenizer. A sentence that looks similar in meaning across languages may therefore have very different token counts—and potentially different costs and context-window use.</p>
+          <p>This project asks a practical question: how much do token counts differ for comparable text in English, Hindi, Telugu, and Bengali, and can a different way of asking preserve answer quality while reducing cost?</p>
+          <div class="article-note"><strong>Honesty note:</strong> This dashboard is an early prototype. Its character-based counts and router scores are illustrative only. They are not measurements from commercial tokenizers or model evaluations.</div>
+          <h2>First: measure the gap fairly</h2>
+          <p>The planned measurement uses matched sentences: the same underlying meaning, reviewed by fluent speakers, translated into each language. Each text will be run through a documented set of roughly 20 tokenizer configurations. We will publish tokenizer identifiers and versions, the raw token counts, and aggregation details. Comparisons will use English as a reference while keeping individual examples visible so that averages do not hide variation.</p>
+          <h2>Then: test three ways of asking</h2>
+          <p>For questions in Hindi, Telugu, and Bengali, we plan to compare asking directly in the original language, translating the question into English first, and including both the original and English versions. The same questions and evaluation criteria should be used for each approach. Answer quality matters as much as input size; translation overhead and output tokens must also be included in total cost.</p>
+          <h2>Finally: route without hiding trade-offs</h2>
+          <p>A small router could recommend a strategy based on the language and question. It should only optimize cost within a quality constraint, and its evaluation should report both sides of that trade-off. This dashboard’s transparent rule-based demo is not a trained model; a real router needs labeled examples and held-out evaluation before it can make that claim.</p>
+          <h2>What comes next</h2>
+          <p>Collect and validate the parallel sentence set, select and pin tokenizer versions, run the matched benchmark, then evaluate the three question strategies against a reviewed reference set. The dashboard should move from illustrative estimates to reproducible results only when those artifacts are available.</p>
+          <a class="back-link" href="index.html">← Back to the observatory dashboard</a>
+        </article>
+        <footer><span>THE TOKEN TAX OBSERVATORY</span><span>BUILT FOR BETTER QUESTIONS, IN EVERY LANGUAGE.</span><a href="#">BACK TO TOP ↑</a></footer>
+      </main>
+    </div>
+  </body>
+</html>

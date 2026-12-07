@@ -1,0 +1,10 @@
+{
+  "name": "token-tax-observatory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A lightweight prototype for exploring multilingual token costs.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 4173"
+  }
+}
