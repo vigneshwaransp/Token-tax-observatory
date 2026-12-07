@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="Explore how language affects LLM token use, cost, and answer quality.">
+    <link rel="icon" href="data:,">
+    <title>Token Tax Observatory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="core.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="Token Tax Observatory home">
+          <span class="brand-mark">t<span>.</span></span>
+          <span class="brand-name">token tax<br>observatory</span>
+        </a>
+        <div class="side-label">THE OBSERVATORY</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview <span class="nav-dot"></span></a>
+          <a class="nav-link" href="#calculator"><span class="nav-icon">⌕</span> Cost calculator</a>
+          <a class="nav-link" href="#experiment"><span class="nav-icon">◉</span> Experiment</a>
+          <a class="nav-link" href="#router"><span class="nav-icon">↗</span> The router</a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="side-note">
+          <span class="live-dot"></span>
+          <div><strong>Research in progress</strong><small>Demo estimates · v0.1</small></div>
+        </div>
+        <a class="side-about" href="#methodology">About this project <span>↗</span></a>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="breadcrumb">RESEARCH <span>/</span> LANGUAGE EQUITY</div>
+          <a class="top-link" href="#methodology">Methodology <span>↗</span></a>
+        </header>
+
+        <section class="page-intro" id="overview">
+          <div>
+            <div class="eyebrow"><span class="live-dot"></span> A FIELD STUDY IN LANGUAGE &amp; AI COST</div>
+            <h1>The hidden cost<br>of <em>being understood.</em></h1>
+            <p class="intro-copy">AI speaks in tokens. But not every language gets the same deal.<br class="desktop-break"> We’re measuring the gap—and testing ways to close it.</p>
+          </div>
+          <div class="issue-stamp"><span>FIELD NOTES</span><strong>01</strong><small>INDIA · 2026</small></div>
+        </section>
+
+        <div class="notice" role="note">
+          <span class="notice-icon">i</span>
+          <p><strong>Prototype, not a benchmark.</strong> Token counts below are rough character-based estimates; experiment accuracy is illustrative. No model was queried. <a href="#methodology">See what’s measured and what isn’t ↗</a></p>
+          <button class="notice-dismiss" aria-label="Dismiss notice">×</button>
+        </div>
+
+        <section class="overview-grid" aria-label="Study overview">
+          <article class="metric-card">
+            <div class="metric-top"><span>LANGUAGES IN FOCUS</span><span class="metric-icon">文</span></div>
+            <div class="metric-value">04<span class="metric-unit"> languages</span></div>
+            <div class="metric-foot"><span class="mini-flags">EN · HI · TE · BN</span><span>English + 3</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>TOKENIZERS TO EVALUATE</span><span class="metric-icon">⌗</span></div>
+            <div class="metric-value">20<span class="metric-unit"> planned</span></div>
+            <div class="metric-foot"><span class="status-pending">● NOT RUN</span><span>Benchmark pending</span></div>
+          </article>
+          <article class="metric-card accent-card">
+            <div class="metric-top"><span>THE QUESTION</span><span class="metric-icon">↗</span></div>
+            <div class="quote-metric">Can we spend<br>less, without<br><em>losing meaning?</em></div>
+            <div class="metric-foot"><span class="accent-foot">THE ROUTING EXPERIMENT</span></div>
+          </article>
+        </section>
+
+        <section class="panel tax-panel" aria-labelledby="tax-title">
+          <div class="section-heading">
+            <div><div class="eyebrow">01 / THE TOKEN TAX</div><h2 id="tax-title">Same thought. Different count.</h2></div>
+            <div class="panel-action">ESTIMATOR DEMO <span class="demo-pill">NOT MEASURED</span></div>
+          </div>
+          <p class="section-copy">A rough estimate for the same short greeting in each language. Select an estimator to see how its assumptions shift the count.</p>
+          <div class="chart-toolbar">
+            <div class="legend"><span class="legend-dot english"></span> English baseline <span class="legend-dot local"></span> Indic language estimate</div>
+            <label class="select-label" for="estimator-select">ESTIMATOR
+              <select id="estimator-select">
+                <option value="balanced">Balanced (demo)</option>
+                <option value="compact">Compact (demo)</option>
+                <option value="conservative">Conservative (demo)</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-layout">
+            <div class="bar-chart" id="bar-chart" aria-label="Estimated token count chart"></div>
+            <aside class="chart-aside">
+              <div class="aside-kicker">DEMO ESTIMATE</div>
+              <div class="big-stat"><span id="tax-multiple">—</span><span class="x-mark">×</span></div>
+              <p>estimated tokens for the selected language vs. English</p>
+              <div class="aside-rule"></div>
+              <div class="aside-detail"><span>LANGUAGE</span><strong id="tax-language">—</strong></div>
+              <div class="aside-detail"><span>TEXT</span><strong id="tax-text">—</strong></div>
+              <small>Character-based heuristic; actual tokenization varies by model and tokenizer.</small>
+            </aside>
+          </div>
+          <div class="chart-caption"><span>Illustrative estimates · generated in your browser</span><span>Change the language below ↓</span></div>
+        </section>
+
+        <section class="panel calculator-panel" id="calculator" aria-labelledby="calculator-title">
+          <div class="section-heading">
+            <div><div class="eyebrow">02 / TRY YOUR OWN TEXT</div><h2 id="calculator-title">What would your words cost?</h2></div>
+            <span class="section-index">A</span>
+          </div>
+          <p class="section-copy">Compare a rough token estimate and indicative input cost. This is a planning aid—not an API tokenizer or a quote.</p>
+          <div class="calculator-fields">
+            <label class="field-label">YOUR TEXT
+              <textarea id="user-text" rows="3" maxlength="1200" placeholder="Type or paste a sentence in any language…">How can I make my city cleaner?</textarea>
+              <span class="field-hint"><span id="char-count">0</span> / 1,200 characters</span>
+            </label>
+            <div class="field-stack">
+              <label class="field-label">LANGUAGE
+                <select id="language-select">
+                  <option value="en">English · English</option>
+                  <option value="hi">Hindi · हिन्दी</option>
+                  <option value="te">Telugu · తెలుగు</option>
+                  <option value="bn">Bengali · বাংলা</option>
+                </select>
+              </label>
+              <label class="field-label">INPUT RATE <span class="rate-unit">(₹ / 1M tokens)</span>
+                <div class="rate-input"><span>₹</span><input id="rate-input" type="number" min="0" max="100000" step="1" value="50" aria-label="Input rate in rupees per million tokens"></div>
+              </label>
+            </div>
+          </div>
+          <div class="estimate-output" aria-live="polite">
+            <div><span class="output-label">ESTIMATED TOKENS</span><strong id="estimated-tokens">—</strong><span class="output-sub">rough estimate</span></div>
+            <div><span class="output-label">INDICATIVE INPUT COST</span><strong id="estimated-cost">—</strong><span class="output-sub">INR · input only</span></div>
+            <div class="output-context"><span class="context-icon">↗</span><span>Same text, same rate.<br>Only the estimate changes.</span></div>
+          </div>
+        </section>
+
+        <section class="two-col">
+          <article class="panel experiment-panel" id="experiment" aria-labelledby="experiment-title">
+            <div class="section-heading">
+              <div><div class="eyebrow">03 / A FAIRER COMPARISON</div><h2 id="experiment-title">Three ways to ask.</h2></div>
+              <span class="section-index">B</span>
+            </div>
+            <p class="section-copy">A planned comparison for multilingual questions—same intent, three approaches.</p>
+            <div class="mode-list">
+              <div class="mode-row"><span class="mode-number">01</span><div><strong>Ask directly</strong><small>Question stays in its language</small></div><span class="mode-tag">DIRECT</span></div>
+              <div class="mode-row"><span class="mode-number">02</span><div><strong>Translate, then ask</strong><small>Translate question to English first</small></div><span class="mode-tag">ENGLISH</span></div>
+              <div class="mode-row"><span class="mode-number">03</span><div><strong>Ask bilingually</strong><small>Original question + English translation</small></div><span class="mode-tag">HYBRID</span></div>
+            </div>
+            <div class="experiment-callout"><span>↗</span><p>Next: evaluate answer quality against a reviewed reference set in Hindi, Telugu, and Bengali.</p></div>
+            <div class="demo-comparison">
+              <div class="demo-head"><span>ROUTER DEMO · ILLUSTRATIVE ONLY</span><label for="accuracy-target">MIN. ACCURACY <select id="accuracy-target"><option value="90">90%</option><option value="95" selected>95%</option><option value="98">98%</option></select></label></div>
+              <div id="experiment-result" class="demo-result" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="panel router-panel" id="router" aria-labelledby="router-title">
+            <div class="section-heading">
+              <div><div class="eyebrow">04 / ROUTE WITH CARE</div><h2 id="router-title">Cheapest ≠ best.</h2></div>
+              <span class="section-index">C</span>
+            </div>
+            <p class="section-copy">A transparent rule-based demo chooses the lowest estimated cost that clears your quality threshold.</p>
+            <label class="field-label router-label">YOUR QUESTION
+              <textarea id="router-question" rows="2" maxlength="500" placeholder="Type a question in Hindi, Telugu, or Bengali…">మీ ఊరిని శుభ్రంగా ఉంచడానికి నేను ఏమి చేయగలను?</textarea>
+            </label>
+            <label class="field-label router-language-label">QUESTION LANGUAGE
+              <select id="router-language">
+                <option value="te">Telugu · తెలుగు</option>
+                <option value="hi">Hindi · हिन्दी</option>
+                <option value="bn">Bengali · বাংলা</option>
+              </select>
+            </label>
+            <label class="quality-control"><span>ANSWER QUALITY FLOOR</span><span><input id="quality-floor" type="range" min="85" max="99" value="95"><strong id="quality-value">95%</strong></span></label>
+            <button class="route-button" id="route-button">Find a route <span>→</span></button>
+            <div class="route-result" id="route-result" aria-live="polite"></div>
+            <small class="router-caveat">Demo assumptions only; it does not call an AI model or verify an answer.</small>
+          </article>
+        </section>
+
+        <section class="methodology" id="methodology">
+          <div class="method-number">FIELD<br>METHOD</div>
+          <div class="method-copy">
+            <div class="eyebrow">TRANSPARENCY FIRST</div>
+            <h2>What this prototype does—and doesn’t.</h2>
+            <p>The character-based estimates are a visual demonstration, not tokenizer output. Token boundaries depend on the exact model and tokenizer; real counts must come from running identical text through each tokenizer. The experiment and router numbers are not collected model results.</p>
+            <div class="method-steps">
+              <div><span>01</span><strong>Measure</strong><small>Run matched sentences through ~20 named tokenizers; publish raw counts and versions.</small></div>
+              <div><span>02</span><strong>Evaluate</strong><small>Compare direct, translated, and hybrid answers against reviewed references.</small></div>
+              <div><span>03</span><strong>Route</strong><small>Train and validate a small router; report savings alongside accuracy changes.</small></div>
+            </div>
+          </div>
+          <a class="method-link" href="blog.html">READ THE FIELD NOTES <span>↗</span></a>
+        </section>
+        <footer><span>THE TOKEN TAX OBSERVATORY</span><span>BUILT FOR BETTER QUESTIONS, IN EVERY LANGUAGE.</span><a href="#overview">BACK TO TOP ↑</a></footer>
+      </main>
+    </div>
+  </body>
+</html>
